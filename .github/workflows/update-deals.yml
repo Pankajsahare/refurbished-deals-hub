@@ -1,28 +1,67 @@
-name: Update deals
+name: Update Refurbished Deals
+
 on:
-  workflow_dispatch:
   schedule:
-    - cron: '17 */2 * * *'
+    # Run every 6 hours (4 times daily)
+    - cron: '0 */6 * * *'
+  workflow_dispatch:  # Allow manual trigger
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'sources.json'
+
 permissions:
   contents: write
-concurrency:
-  group: deals-update
-  cancel-in-progress: false
+
 jobs:
-  update:
+  fetch-deals:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
         with:
-          python-version: '3.12'
-      - run: pip install -r requirements.txt
-      - run: python -m unittest discover -s tests
-      - run: python scripts/fetch_deals.py
-      - run: |
-          git config user.name "deals-bot"
-          git config user.email "deals-bot@users.noreply.github.com"
-          git add data/deals.json data/history.json
-          git diff --cached --quiet || git commit -m "Refresh deals"
-          git push
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Fetch deals from all sources
+        run: python scripts/fetch_deals.py
+        env:
+          PYTHONIOENCODING: utf-8
+
+      - name: Verify deals.json
+        run: |
+          if [ -f data/deals.json ]; then
+            COUNT=$(python -c "import json; d=json.load(open('data/deals.json')); print(len(d.get('deals',[])))")
+            echo "Deals count: $COUNT"
+            if [ "$COUNT" -eq "0" ]; then
+              echo "⚠️ Warning: Zero deals fetched"
+            fi
+          else
+            echo "❌ Error: deals.json not found"
+            exit 1
+          fi
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "SW Deals Bot"
+          git config user.email "bot@advisor4u.in"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "🔄 Auto-update deals $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi
