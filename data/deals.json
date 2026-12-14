@@ -1,5 +1,22 @@
 {
-  "updated": null,
+  "updated": "2026-12-14T20:19:54.742243+00:00",
   "products": [],
-  "sources": []
+  "sources": [
+    {
+      "store": "renewfyindia.com",
+      "status": "pending approval"
+    },
+    {
+      "store": "newjaisa.com",
+      "status": "pending approval"
+    },
+    {
+      "store": "saudewala.in",
+      "status": "pending approval"
+    },
+    {
+      "store": "www.electronicsbazaar.com",
+      "status": "pending approval"
+    }
+  ]
 }
