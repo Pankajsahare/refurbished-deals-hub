@@ -1,30 +1,66 @@
-[
-  {
-    "host": "renewfyindia.com",
-    "feed": "https://renewfyindia.com/collection/windows",
-    "format": "html",
-    "enabled": false,
-    "permission": "pending"
-  },
-  {
-    "host": "newjaisa.com",
-    "feed": "https://newjaisa.com/collections/buy-refurbished-laptops-online-in-india",
-    "format": "html",
-    "enabled": false,
-    "permission": "pending"
-  },
-  {
-    "host": "saudewala.in",
-    "feed": "https://saudewala.in/collections/all-laptops",
-    "format": "html",
-    "enabled": false,
-    "permission": "pending"
-  },
-  {
-    "host": "www.electronicsbazaar.com",
-    "feed": "https://www.electronicsbazaar.com/laptops",
-    "format": "html",
-    "enabled": false,
-    "permission": "pending"
+{
+  "sources": [
+    {
+      "id": "newjaisa",
+      "name": "NewJaisa",
+      "url": "https://newjaisa.com",
+      "type": "shopify",
+      "enabled": true,
+      "permission": "public_api",
+      "robotsAllowed": true,
+      "endpoints": [
+        "https://newjaisa.com/products.json?page={page}&limit=250"
+      ],
+      "notes": "Shopify store. Public products.json endpoint available. robots.txt allows crawling."
+    },
+    {
+      "id": "saudewala",
+      "name": "Saudewala",
+      "url": "https://saudewala.in",
+      "type": "shopify",
+      "enabled": true,
+      "permission": "public_api",
+      "robotsAllowed": true,
+      "endpoints": [
+        "https://saudewala.in/products.json?page={page}&limit=250"
+      ],
+      "notes": "Shopify store. Public products.json endpoint available. robots.txt allows crawling."
+    },
+    {
+      "id": "renewfy",
+      "name": "Renewfy India",
+      "url": "https://renewfyindia.com",
+      "type": "custom",
+      "enabled": true,
+      "permission": "public_html",
+      "robotsAllowed": true,
+      "endpoints": [
+        "https://renewfyindia.com/collection/windows",
+        "https://renewfyindia.com/shop"
+      ],
+      "notes": "Custom Laravel website. HTML scraping of collection pages. robots.txt allows public crawling."
+    },
+    {
+      "id": "electronicsbazaar",
+      "name": "Electronics Bazaar",
+      "url": "https://www.electronicsbazaar.com",
+      "type": "magento",
+      "enabled": true,
+      "permission": "public_html",
+      "robotsAllowed": true,
+      "endpoints": [
+        "https://www.electronicsbazaar.com/en-us/laptops/"
+      ],
+      "notes": "Magento-based store. Prices in USD. HTML scraping required. robots.txt allows AI crawlers and general crawling."
+    }
+  ],
+  "settings": {
+    "requestTimeout": 30,
+    "rateLimitDelay": 2,
+    "maxRetries": 3,
+    "userAgent": "SWDealsHub/1.0 (Personal price comparison tool; contact: advisor4u.in)",
+    "cacheTTL": 21600,
+    "currency": "INR",
+    "usdToInrRate": 83
   }
-]
+}

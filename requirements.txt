@@ -1,1 +1,8 @@
-beautifulsoup4==4.13.4
+# SW Electronics Deals Hub - Python Dependencies
+# All dependencies are from the Python standard library
+# No third-party packages required for basic operation
+
+# Optional: Uncomment if you need additional parsing capabilities
+# beautifulsoup4==4.12.2
+# lxml==5.1.0
+# requests==2.31.0
