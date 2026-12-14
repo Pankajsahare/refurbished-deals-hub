@@ -1,0 +1,30 @@
+[
+  {
+    "host": "renewfyindia.com",
+    "enabled": false,
+    "feed": "https://renewfyindia.com/products.json",
+    "format": "shopify",
+    "permission": "pending"
+  },
+  {
+    "host": "newjaisa.com",
+    "enabled": false,
+    "feed": "https://newjaisa.com/products.json",
+    "format": "shopify",
+    "permission": "pending"
+  },
+  {
+    "host": "saudewala.in",
+    "enabled": false,
+    "feed": "https://saudewala.in/products.json",
+    "format": "shopify",
+    "permission": "pending"
+  },
+  {
+    "host": "www.electronicsbazaar.com",
+    "enabled": false,
+    "feed": "https://www.electronicsbazaar.com/products.json",
+    "format": "shopify",
+    "permission": "pending"
+  }
+]
