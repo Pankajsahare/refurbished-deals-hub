@@ -1,29 +1,29 @@
 {
-  "lastRun": "2026-12-31T13:47:31.805872+00:00",
+  "lastRun": "2026-12-31T23:02:49.642254+00:00",
   "sources": {
     "NewJaisa": {
       "status": "ok",
-      "productCount": 1926,
+      "productCount": 1940,
       "elapsed": "18.1s",
-      "lastFetch": "2026-12-31T13:47:16.829229+00:00"
+      "lastFetch": "2026-12-31T23:02:35.865903+00:00"
     },
     "Saudewala": {
       "status": "ok",
       "productCount": 228,
-      "elapsed": "1.0s",
-      "lastFetch": "2026-12-31T13:47:19.793018+00:00"
+      "elapsed": "0.8s",
+      "lastFetch": "2026-12-31T23:02:38.664396+00:00"
     },
     "Renewfy India": {
       "status": "ok",
       "productCount": 0,
-      "elapsed": "2.8s",
-      "lastFetch": "2026-12-31T13:47:24.589936+00:00"
+      "elapsed": "2.7s",
+      "lastFetch": "2026-12-31T23:02:43.386123+00:00"
     },
     "Electronics Bazaar": {
       "status": "ok",
       "productCount": 24,
-      "elapsed": "3.0s",
-      "lastFetch": "2026-12-31T13:47:29.560840+00:00"
+      "elapsed": "2.1s",
+      "lastFetch": "2026-12-31T23:02:47.446554+00:00"
     }
   }
 }
